@@ -13,7 +13,7 @@ It proves conditional statements: **if the consistency rule is past-preserving s
 
 Why PPS and not P-CTC: under P-CTC, H2's "reweighting" is faster-than-light signalling ([NO_SIGNALLING.md](NO_SIGNALLING.md)), and H3 has a counterexample (see the remark after Theorem 3). PPS is a rule under which all three hypotheses can hold together while staying compatible with relativity. The choice has a price: all three hypotheses must be rewritten as primed versions (H1′, H2′, H3′). The differences are explained after each theorem.
 
-**Prior work.** The rule PPS applies inside each recorded world is Hartle 1994, Eq. (5.6); PPS differs from Hartle's framework by not reweighting the recorded past. See [NOVELTY_CHECK.md](NOVELTY_CHECK.md), third round.
+**Prior work.** The rule PPS applies inside each recorded world is Hartle 1994, Eq. (5.6); PPS differs from Hartle's framework by not reweighting the recorded past. Renormalizing inside sub-ensembles whose weights are held fixed already appears in Devin 2014 (arXiv:1405.6632, the "insulation rule"), with sub-ensembles defined by whether a time machine acts; PPS defines them by all records outside the loop's causal future, which is what the theorems below need. See [NOVELTY_CHECK.md](NOVELTY_CHECK.md), third and ninth rounds.
 
 ## Setting and notation
 

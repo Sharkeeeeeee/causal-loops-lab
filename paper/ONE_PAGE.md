@@ -1,6 +1,6 @@
 # Past-preserving selection: a causal rule for postselected time loops — one-page summary
 
-Steven Li (independent). Prepared with substantial AI assistance (Claude); no external review yet. Draft note: `paper/pps_note.tex`. Code, 350 tests and full proofs: https://github.com/Sharkeeeeeee/causal-loops-lab
+Steven Li (undergraduate student, Taiwan). Prepared with substantial AI assistance (Claude); no external review yet. Draft note: `paper/pps_note.tex`. Code, 350 tests and full proofs: https://github.com/Sharkeeeeeee/causal-loops-lab
 
 **Problem.** The postselected model of closed timelike curves (P-CTC; Bennett–Schumacher, Svetlichny, Lloyd et al. 2011) outputs Cρ C†/Tr[CρC†] with C = Tr_loop U. It agrees with path integrals and with Hartle's 1994 framework, but its global normalization lets a loop change the probabilities of records in its past and at spacelike separation.
 
@@ -18,7 +18,7 @@ Steven Li (independent). Prepared with substantial AI assistance (Claude); no ex
 
 **Not settled.** The linearity assumption is assumed, not derived. The mixed rule does not yet cover unequal overlaps. PPS is discontinuous as C|k⟩ → 0. Several loops are untreated. So is a field on a spacetime that itself contains the loop.
 
-**Closest prior work found.** Hartle 1994 (the within-world rule); Anderson 1995 (causality by dropping the selection); Kent 2005 and Helou–Chen 2017 (record-conditioned nonlinearity without signalling, no time loops); Tolksdorf–Verch 2018 (D-CTC in AQFT). The citers of Anderson and Kent were screened. Nothing found proposes PPS.
+**Closest prior work found.** Hartle 1994 (the within-world rule); Devin 2014, arXiv:1405.6632 (an ad hoc "insulation rule": renormalize only inside sub-ensembles of fixed weight, defined by whether a time machine acts; it still reweights recorded outcomes inside them); Anderson 1995 (causality by dropping the selection); Kent 2005 and Helou–Chen 2017 (record-conditioned nonlinearity without signalling, no time loops); Tolksdorf–Verch 2018 (D-CTC in AQFT). The citers of Anderson and Kent were screened. Nothing found proposes PPS.
 
 **Questions.**
 1. Has PPS, or something equivalent, been proposed before?

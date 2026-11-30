@@ -11,7 +11,7 @@ First round 2026-11-22; second round the same day; third round 2026-11-24 (past-
 | P-CTC does not signal ⇔ C†C ∝ 𝟙 | **In substance.** Araújo–Guérin–Baumeler 2017, Section III: the P-CTC map is linear if and only if the postselection probability is constant for all local operations and inputs, which is exactly the process-matrix case. They prove the linearity condition but do not discuss signalling; the C†C form is not stated but is the direct single-party consequence | very little new |
 | Classical κ–β two-parameter model (P-CTC and D-CTC as corners) | No continuous family interpolating the two was found. **Closest prior work: Allen 2014**, who writes T-CTC as a weighted mixture of P-CTC and an ordinary quantum channel (Eq. 33) and says transition-probability theories form a class with no unique integration measure. He gives one point, not a continuous family, and does not connect it to D-CTC (second round, original read) | possibly new, but less new than first estimated; any paper must cite Allen 2014 and explain the difference |
 | In the κ–β family, "reweighting" and "signalling" are the same thing (Proposition 1) | No explicit statement found. Implicit in spirit in the Baumeler–Wolf definition of classical process functions (a unique, normalized consistent solution for every local operation, i.e. no reweighting allowed) | low to moderate novelty |
-| Past-preserving selection (PPS) | **Partly.** The rule inside each recorded world is Hartle 1994, Eq. (5.6). Hartle's framework reweights the recorded past; PPS does not, and Hartle does not propose that version (third round) | the within-world rule is known; only the "do not reweight the recorded past" modification may be new. Sixth round: not found among the papers citing Hartle 1994; the closest prior works are Anderson 1995 (a causal fix that drops the selection) and Kent 2002 (nonlinearity conditioned on past-light-cone outcomes cannot signal) |
+| Past-preserving selection (PPS) | **Partly.** The rule inside each recorded world is Hartle 1994, Eq. (5.6). Hartle's framework reweights the recorded past; PPS does not, and Hartle does not propose that version (third round) | the within-world rule is known; only the "do not reweight the recorded past" modification may be new. Sixth round: not found among the papers citing Hartle 1994; the closest prior works are Anderson 1995 (a causal fix that drops the selection) and Kent 2002 (nonlinearity conditioned on past-light-cone outcomes cannot signal). **Ninth round: Devin 2014's "insulation rule" already fixes the weights of sub-ensembles and renormalizes only inside them**, as an ad hoc rule, with sub-ensembles defined by whether a time machine acts, not by all records outside J⁺; it still lets the loop reweight recorded bits inside the sub-ensemble. PPS refines the partition and proves the theorems |
 
 **Overall:** the core no-signalling conclusions (reweighting implies signalling; P-CTC signals; D-CTC's signalling depends on interpretation) are known. This project reproduces them independently. What may be new is the κ–β interpolation with its signalling map, and the causal modification of Hartle's rule (PPS) with the theorems H1′–H3′.
 
@@ -177,6 +177,34 @@ Also screened, not related to PPS: Kalyana Rama–Sen 1994 (paradox without clas
 | Kent, arXiv:2010.11804 (2020); Miki et al., arXiv:2611.31247 (2026) | Local states defined by collapses or records in the past light cone (readout devices; gravity sourced by the conditional stress-energy) | record conditioning without time loops |
 
 **Judgment.** The sixth round's placement stands: PPS sits between Anderson's causal fix (drop the selection) and Kent's record-conditioned nonlinearity, with Helou–Chen now added on Kent's side. Limits: the term "past-preserving selection" itself was searched only earlier (sixth round); abstracts, not full texts, for most citers; 14 Kent citers by title only.
+
+## Ninth round (2026-11-30): an external literature audit, checked
+
+**Source.** The user supplied an audit report produced with another tool (`C:\project\小工具\pps find\PPS_literature_audit.md`, not in this repository), which claims to have screened more than 550 papers citing 16 anchor papers, with six papers compared in the original. Its main claims were checked here against the papers themselves.
+
+**Devin 2014 (arXiv:1405.6632, "Postselected quantum circuits", single author, v1 only, no journal): confirmed, and it is a partial precursor.** Section XIV ("Tourist trap"), read in the PDF text:
+
+- It proposes, as a way to limit back-propagation in postselected circuits with a conditionally activated time machine, to fix the relative probability of the sub-ensemble in which a projection (the time machine) occurs and the one in which it does not, and to let postselection redistribute weight only inside sub-ensembles with the same set of projection events. Devin calls this the "insulation rule".
+- Example (Eqs. 553–560): three Bell pairs, the projection applied only if the first two measured bits are 0. Global normalization gives p₀₀ = 1/7; the insulation rule keeps 1/4, the value without postselection. The audit's numbers are correct.
+- He states that time-machine effects may still back-propagate, but do not "side-propagate" to branches without a time machine. In the example the third measured bit is still reweighted inside the 00 sub-ensemble.
+- No causal structure (light cones), no general definition, no no-signalling theorem, no citation of Hartle or P-CTC in the parts read.
+
+**Relation to PPS.** Same mechanism (fixed sub-ensemble weights, renormalization inside), coarser partition. PPS splits on every record outside J⁺(M), including the bits that Devin's rule still lets the loop reweight, and that refinement is what makes Theorems 0, 2 and 5 hold. The novelty claim must now read: the idea of renormalizing inside fixed-weight sub-ensembles appeared in Devin 2014 as an ad hoc rule; PPS defines the sub-ensembles by records outside the loop's causal future and proves the consequences.
+
+**Other claims of the audit** (arXiv abstract pages checked):
+
+| Paper | Check | Use |
+|---|---|---|
+| Ji, Lloyd, Wilde, arXiv:2509.08965, PRL 136, 230801 (2026), retrocausal capacity through noisy P-CTCs | exists; noisy P-CTC = postselected teleportation followed by a noise channel, globally normalized (Eq. 1). No vanishing-noise limit, paradox case or covariance argument in the part read (about 40 of 242 thousand characters) | related to Theorem 8: noisy P-CTCs are known; the limit and the derivation of the open loop were not found there |
+| Cavalcanti, Menicucci, Pienaar, arXiv:1206.2725 (2012), the preparation problem | supported | PPS answers it in its own way: worlds are defined by records, so proper and improper mixtures are treated differently by construction |
+| Shoshany & Stober, arXiv:2303.07635, Entropy 28, 1300 (2026), entangled timelines (E-CTC) | exists; abstract supports Everett branching with a pure-state consistency condition | a branching alternative to D-CTC, no postselection |
+| Liu, Miao, Chen, Ma, arXiv:2207.05966, PRD 107, 024004 (2023) | exists; the audit omitted Ma | Kent–Helou–Chen line (record-conditioned nonlinearity) |
+| Blanco-Romero & Almenares Mendoza, arXiv:2605.18640 (2026) | exists, preprint; modular lower bound on the postselection overhead of Reeh–Schlieder preparation | relevant to Theorem 10(1) |
+| Bostelmann, Fewster, Ruep, arXiv:2003.04660, PRD 103, 025017 (2021); Jubb, arXiv:2106.09027 | exist; causal state updates in QFT | background for Theorem 10 |
+| Carney, arXiv:2609.08716 (2026); Jean, Silva, Vilasini, arXiv:2508.02463 (2025) | exist; postselected-Bell equivalents of logically consistent loops and of multiple-time states | process-matrix line (linear, no renormalization) |
+| Lloyd & Preskill, arXiv:1308.4209, JHEP 08 (2014) 126; Bousso & Stanford, arXiv:1310.7457, PRD 89, 044038 (2014) | exist; black-hole final-state projection | global postselection, no per-world rule |
+
+**Not checked.** The audit's counts (more than 550 papers, 87 citers of Hartle) and its judgments on papers not listed above were not reproduced.
 
 ## Not yet checked
 
