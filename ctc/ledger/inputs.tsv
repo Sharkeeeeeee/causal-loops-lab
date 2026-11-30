@@ -30,4 +30,10 @@ OPEN-discontinuity	open	PPS is discontinuous as C|k> -> 0	T8.1, T8.2		n/a	Not ye
 OPEN-several-loops	open	Computational power with several loops and records between them	T8.3		n/a	Not yet proved, item 5.
 OPEN-weak-loop-reading	open	PPS treats the loop's own weak reading of A as perfect	T3G		n/a	Not yet proved, item 1.
 OPEN-spacetime	open	Non-readout interactions, weak records and a continuum of events in spacetime; exact CTC vacua	T5		n/a	Open list after the process-matrix section.
-OPEN-qft	open	A QFT calculation on a curved spacetime (PPS inherits the P-CTC divergence in the field toy)	T8.1		n/a	Not yet proved, item 6; FIELD_LOOP.md.
+OPEN-qft	open	A field on a spacetime that itself contains the loop (no Hadamard state at a compactly generated Cauchy horizon, Kay-Radzikowski-Wald 1997); back-reaction inside the loop region	T10.1, T10.2		n/a	Not yet proved, item 6. The field as the CR system is settled by T10; FIELD_LOOP.md toy coupling is not local (T10.1).
+EXT-reeh-schlieder	external	The vacuum, and many states on curved spacetimes, is cyclic for every local algebra, hence separating for an algebra whose causal complement has interior	T10.1	Reeh & Schlieder 1961; Strohmaier, Verch & Wollenberg 2002	classical	Haag, Local Quantum Physics, II.5.3.
+EXT-type-iii	external	Local algebras of relativistic quantum fields are type III (type III_1 under general assumptions)	T10.3	Araki 1964; Buchholz, D'Antoni & Fredenhagen 1987; review Yngvason 2005	not_compared	
+EXT-split	external	Split property: a type I factor between A(O) and A(O~), not unique	T10.3	Doplicher & Longo 1984; Buchholz & Wichmann 1986	not_compared	Used only to say a state rule on N would depend on an arbitrary choice.
+EXT-fewster-verch	external	Observables of a quantum field are measured by local probes whose pointers are read	T10.2	Fewster & Verch, Commun. Math. Phys. 378 (2020)	not_compared	
+A-qft-net	assumption	Haag-Kastler net on a background without closed timelike curves; loop of finite dimension coupled by a unitary in A(L) x M_n	T10.1, T10.2		n/a	The loop is an external system, as in every earlier theorem.
+A-probe-records	assumption	Observations are made by probes that complete their records outside J+(L)	T10.2		n/a	

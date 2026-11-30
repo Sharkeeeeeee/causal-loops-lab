@@ -51,6 +51,10 @@ Values are the real parts of ⟨n_b⟩_w, the weak-measurement pointer shift. Th
 3. **So the superposition principle inside a world, the assumption (U2) that singles out PPS, is also what carries the divergence.** A rule that escapes chronology protection in this way must give up (U2), as D-CTC does. Under PPS, a time machine of this kind would face the same instability as in the semiclassical calculations.
 4. **The negative weak energy off resonance** is suggestive, since wormholes need negative energy, but a weak value is not an expectation value in a state. Nothing here says it could support a wormhole.
 
+## Locality of the coupling (added 2026-11-30)
+
+The beamsplitter's C maps the vacuum to a multiple of itself, yet C is not a multiple of 𝟙. In a relativistic field theory that is impossible for an operator of a bounded region: the vacuum is separating for local algebras, so (C − μ)Ω = 0 forces C = μ𝟙 ([THEOREMS.md](THEOREMS.md), Theorem 10(1d)). A frequency-conserving coupling is therefore a global idealization. The −Li₂(c)/Δ² term describes that idealization's loop weak values; a local coupling also excites the field outside the loop, and under P-CTC changes it in every spacelike region (Theorem 10(1a)).
+
 ## Limits
 
 - **A toy:**

@@ -33,6 +33,7 @@ python -B ctc/tests/test_quantum_h1h2.py        #  4  Theorems 1Q, 2Q: Theorems 
 python -B ctc/tests/test_theorem3_general.py    #  9  Lemmas 3.1-3.2: Theorem 3 for every U that does not act back
 python -B ctc/tests/test_fallback.py            #  8  Theorem 8: the paradox-world fallback from a noisy loop; PP vs PSPACE
 python -B ctc/tests/test_mixed_rule.py          #  6  Theorem 9: jumps of single-basis rules; the mixed world rule
+python -B ctc/tests/test_qft.py                 # 17  Theorem 10: a quantum field as the CR system (P-CTC nonlocal, PPS keeps records)
 python -B ctc/tests/test_uniqueness.py          # 11  Theorem 6: is PPS the only rule? (counterexample to the first conjecture; solution space)
 python -B ctc/tests/test_operation_linearity.py  #  5  is PPS linear in the loop's own operation? (process matrices)
 python -B ctc/tests/test_decoherent_histories.py # 5  Theorem 4's records vs Gell-Mann-Hartle strong decoherence
@@ -40,7 +41,7 @@ python -B ctc/tests/test_wormhole.py            # 10  time dilation with light c
 python -B ctc/tests/test_lightcone.py           # 26  light cones: Theorem 5 on random 1-3D spacetimes, a black hole, the backward-signal example
 ```
 
-333 tests in total (2026-11-27). Without qiskit, 3 gate-level hardware tests are skipped; without `opentimestamps-client`, 1 blockchain proof-parsing test is skipped.
+350 tests in total (2026-11-30). Without qiskit, 3 gate-level hardware tests are skipped; without `opentimestamps-client`, 1 blockchain proof-parsing test is skipped.
 
 ## Regenerating results
 
@@ -93,6 +94,7 @@ Requires NumPy; figures need matplotlib; hardware code needs qiskit (and qiskit-
 | `records.py` | the record basis read off an interaction (pointer basis), for Theorem 4; worlds from the reduced state, for Theorem 7 |
 | `fallback.py` | worlds with no consistent history: the noisy-loop limit (open loop), Theorem 8 |
 | `mixed_rule.py` | the mixed world rule (1 − c)·pointer + c·state for weak records, Theorem 9 |
+| `qft.py` | a quantum field as the CR system: the free-field example, the 3 + 1 two-point function, lattice analogues, Theorem 10 |
 | `double_slit.py` | double slit with a time loop, including the quantum-eraser version |
 | `decoherence.py` | environment partly recording the path; decoherence-defined PPS |
 | `run_*.py`, `reproduce_literature.py` | parameter sweeps and figures |

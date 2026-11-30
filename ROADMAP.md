@@ -67,6 +67,8 @@ These findings changed the content of the hypotheses; details in the linked docu
 
 28. **Which world rule: single-basis rules must jump, a mixed rule does not (2026-11-27).** A rule that depends only on ρ_A must jump at ρ_A = 𝟙/d; a history rule that picks one basis must jump somewhere between no record and a perfect one (a topological obstruction: the double cover S² → RP² is not null-homotopic). The mixture (1 − c)·pointer + c·state, with c the record overlap, is safe and continuous for two-outcome readouts; 1 − c is the chance an unambiguous measurement of the record succeeds. ([ctc/THEOREMS.md](ctc/THEOREMS.md) Theorem 9, `ctc/mixed_rule.py`)
 
+29. **With a quantum field as the CR system, P-CTC is nonlocal and PPS is not (2026-11-30).** In algebraic QFT (no cutoff in the proofs): by the Reeh–Schlieder theorem, P-CTC changes the statistics of every region spacelike to the loop unless C†C ∝ 𝟙, so a loop meeting a field signals faster than light with no prepared entanglement, the vacuum supplies it (in a free-field example the change falls as r⁻⁴ and never vanishes). PPS keeps every probe record outside J⁺(L), for any field and state; it protects records, not the unrecorded field state, which is the most any rule using P-CTC inside worlds can give. The state rule is undefined for a field region (type III algebras have no density matrix), so for fields the worlds must come from probe records. A local C ≠ 0 never annihilates the vacuum, so the vacuum has no paradox world; the field toy's passive coupling (finding 24) is not local. Open: a field on a spacetime that itself contains the loop. ([ctc/THEOREMS.md](ctc/THEOREMS.md) Theorem 10, `ctc/qft.py`, `ctc/tests/test_qft.py`)
+
 ## Phases
 
 ### Phase 0: project setup ✅
@@ -90,7 +92,7 @@ Done:
 - [x] **choose a way out for H2:** PPS chosen; H2 rewritten as H2′ (reweighting only inside each recorded past world) and proved as a theorem ([ctc/THEOREMS.md](ctc/THEOREMS.md)). Other candidates (global non-local rules, D-CTC-like effects on the message only) are not pursued; see [ctc/NO_SIGNALLING.md](ctc/NO_SIGNALLING.md)
 - [x] **decision point:** only rules that do not reweight the world are compatible with relativity. Decision: keep no-signalling, rewrite H2 as H2′, adopt PPS (it still reweights the future inside each past world, but weights between worlds do not change)
 - [x] novelty checks, rounds 1–3 ([ctc/NOVELTY_CHECK.md](ctc/NOVELTY_CHECK.md)): P-CTC signalling and D-CTC's interpretation dependence are known (Bub–Stairs 2014 and others); the C†C criterion is essentially Araújo–Guérin–Baumeler 2017's linearity condition; Allen 2014 is the closest prior work to the κ–β model; PPS's within-world rule is Hartle 1994 Eq. (5.6)
-- [x] 333 tests, all passing (2026-11-25; 3 gate-level hardware tests are skipped without qiskit)
+- [x] 350 tests, all passing (2026-11-30; 3 gate-level hardware tests are skipped without qiskit)
 
 Next, in priority order:
 - [x] **make the record basis state independent:** done as Theorem 4 (2026-11-24): the pointer basis of the interaction fixes the basis, the rule is linear, Theorem 0 applies
