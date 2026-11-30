@@ -135,8 +135,51 @@ Also screened, not related to PPS: Kalyana Rama–Sen 1994 (paradox without clas
   - Forward citations of Anderson 1995 and Kent 2002 were not tracked.
   - No expert was asked.
 
+## Seventh round (2026-11-30): Theorem 10 (quantum fields) and the published results behind Theorems 8 and 10
+
+**Searches.** P-CTC with quantum field theory and Reeh–Schlieder; P-CTC in algebraic QFT; Reeh–Schlieder with postselection and causality. Papers read: Tolksdorf–Verch 2018 (CMP 357, 319; arXiv:1609.01496, Sections 1–3 verbatim, the rest by summary) and Verch 2019 (arXiv:1904.02747, in full). Also checked: Fewster–Verch 2020 (arXiv:1810.06512, introduction verbatim), Yngvason 2005 (arXiv:math-ph/0411058, about 80% verbatim), Strohmaier–Verch–Wollenberg 2002 (arXiv:math-ph/0202003, about 45% verbatim), Fewster 2016 (arXiv:1601.06936, Section 2 verbatim). The papers were read through a fetch tool, and the parts read only in summary are marked in the ledger.
+
+**Theorem 10 against the literature.**
+
+| Part | Closest prior work | Status |
+|---|---|---|
+| 1(a)–(b): P-CTC moves every spacelike region unless C†C ∝ 𝟙 | Selective local operations change the causal complement through Reeh–Schlieder correlations; non-selective ones do not (Witten 2018; Fewster–Verch 2020, Section 3.3, read in summary only). The usual answer is that only the experimenter knows when the selection succeeded | **mechanism known**; applying it to P-CTC, where the rule imposes the selection and so removes that answer, was **not found** |
+| 1(c)–(d): no paradox world in the vacuum; a vacuum-preserving local coupling is trivial | Separating property of the vacuum, textbook | **known mathematics**, application new as far as found |
+| 2: PPS keeps every probe record | — | **not found** (depends on PPS, which was not found in earlier rounds) |
+| 3: the state rule is undefined for field regions | Type III structure theorems; Tolksdorf–Verch 2018, Section 2.4, use them for D-CTC | **known mathematics**, application to world rules specific to this project |
+| D-CTC with a field-region loop | Tolksdorf–Verch 2018: no exact D-CTC solution in states analytic in the energy (Reeh–Schlieder states), for a class of processes; approximate, classically correlated solutions exist under the split property; Verch 2019, Theorems 4.1–4.3 | **prior work, now cited** in Theorem 10. They do not discuss P-CTC or signalling |
+
+**Corrections made to Theorem 10.**
+
+- Type III₁ in general was attributed to Buchholz, D'Antoni and Fredenhagen 1987. That paper concerns hyperfiniteness; the type III₁ results are Fredenhagen 1985 and Buchholz–Verch 1996 (per Yngvason 2005).
+- Fewster–Verch probes are quantum fields, not finite-dimensional systems. Theorem 10 now says the world-defining pointer must be a type I system, and cites Fewster–Verch for the framework.
+- Strohmaier–Verch–Wollenberg's Reeh–Schlieder theorem is for states with the analytic microlocal spectrum condition on real-analytic spacetimes, not "many states".
+- "The split factor is not unique" was not confirmed by any source read. The canonical factor of Doplicher–Longo is built with a reference vector (Fewster 2016, Section 2). The text now says only that.
+
+**Published results behind Theorem 8(3), checked against their sources.**
+
+- *PostBQP = PP* (Aaronson 2005, Theorem 4; Definition 1; Proposition 2): confirmed. The definition only asks for a postselection probability that is nonzero. The PP upper bound reduces to Hadamard and Toffoli gates, the gate set used in Theorem 8(3).
+- *D-CTC = PSPACE* (Aaronson–Watrous 2009): confirmed. The definitions require the right answer for every fixed point (Sections 3 and 4). The upper bound (Theorem 5) computes Λ(σ), the projection of any σ onto the fixed points; with σ = 𝟙/n that is exactly the fixed point the `dctc` fallback selects, so Theorem 8(3)'s upper bound holds for this selection. The lower bound comes from the classical construction (Lemma 2, credited to Fortnow). Amplitudes are assumed rational.
+- *Every U has a D-CTC fixed point* (Deutsch 1991): confirmed through Aaronson–Watrous, Section 4.3, which gives a proof for finite dimension. Deutsch's paper itself was not read.
+
+## Eighth round (2026-11-30): forward citations of Anderson 1995 and Kent 2002
+
+**Method.** Citation lists from Semantic Scholar and INSPIRE (INSPIRE by record id; the arXiv-keyed query returned unrelated papers). Anderson 1995: 13 citing papers in Semantic Scholar, 18 in INSPIRE (8 in both). Kent 2002 (PRA 72, 012108, 2005): 76 in INSPIRE, and the Semantic Scholar list was read in part. Abstracts were read for every citing paper on time loops, postselection, causality of modified quantum mechanics or Hartle's framework; abstract pages were opened where an abstract looked close. Fourteen Kent citers were seen by title only.
+
+**Result: no citing paper proposes PPS.** The closest:
+
+| Paper | What it does | Relation to PPS |
+|---|---|---|
+| Helou & Chen, arXiv:1709.06639 (2017) | "Causal-conditional" nonlinear quantum mechanics: measurement outcomes in the past light cone set the state that drives a nonlinear Hamiltonian; no superluminal signalling. Read to Section 3.3 verbatim, the rest by summary. Normalization is global (Eq. 18); postselection is a separate option, not adopted | **related idea, different setting**: record-conditioned and causal, but no time loops, no per-world renormalization, no fixed world weights |
+| Everett, gr-qc/0410035 (PRD 69, 124023, 2004) | Two treatments of time-loop paradoxes: unitarity makes improbable events certain; a many-worlds treatment works only with strong macroscopic interactions | a critique using worlds, not a rule |
+| Bub & Stairs, arXiv:1309.4751 (PRA 89, 022311, 2014) | A consistency condition picks an entangled or disentangled frame per time-loop model; signalling can persist through relayed messages | a no-signalling attempt for time loops, different mechanism |
+| Rosenberg, hep-th/9707103 (1997) | Hartle's framework gives acausal effects in scattering | the problem PPS addresses (already in the sixth round) |
+| Kent, arXiv:2010.11804 (2020); Miki et al., arXiv:2611.31247 (2026) | Local states defined by collapses or records in the past light cone (readout devices; gravity sourced by the conditional stress-energy) | record conditioning without time loops |
+
+**Judgment.** The sixth round's placement stands: PPS sits between Anderson's causal fix (drop the selection) and Kent's record-conditioned nonlinearity, with Helou–Chen now added on Kent's side. Limits: the term "past-preserving selection" itself was searched only earlier (sixth round); abstracts, not full texts, for most citers; 14 Kent citers by title only.
+
 ## Not yet checked
 
 - ~~Full citation tracking forward from Lloyd 2011, Allen 2014 and Hartle 1994.~~ Done in the sixth round (Hartle 1994 in full; Lloyd 2011 and Allen 2014 by keyword).
-- Forward citations of Anderson 1995 and Kent 2002 (the two closest prior works found in the sixth round).
+- ~~Forward citations of Anderson 1995 and Kent 2002.~~ Done in the eighth round (abstract level; no PPS found).
 - Asking researchers familiar with the CTC literature directly. This is the most reliable way to settle novelty.

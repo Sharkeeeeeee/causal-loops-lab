@@ -263,6 +263,7 @@ class ArchiveDownloads(unittest.TestCase):
             urllib.request.urlopen = original
 
 
+@unittest.skipUnless(HAVE_OTS, 'opentimestamps not installed')
 class OpenTimestamps(unittest.TestCase):
     def test_parse_synthetic_proof(self):
         """Build a proof by hand (file digest -> append -> sha256 -> Bitcoin attestation) and parse it."""

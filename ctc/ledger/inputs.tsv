@@ -1,15 +1,15 @@
 id	kind	statement	used_by	source	source_check	notes
 EXT-hartle1994	external	Within-world conditional probability for CTC histories	DEF-PPS	Hartle 1994, Eq. (5.6)	read_in_full	Novelty check, PERSPECTIVES 3.3.
-EXT-deutsch	external	Every U has a D-CTC fixed point	T1	Deutsch 1991	not_compared	Only for the 'dctc' fallback.
+EXT-deutsch	external	Every U has a D-CTC fixed point	T1	Deutsch 1991	partial	Checked 2026-11-30 through Aaronson-Watrous 2009 Sec. 4.3 (proof for finite dimension); Deutsch 1991 itself not read. Only for the dctc fallback.
 EXT-fixedpoint	external	A CPTP map on a finite-dimensional state space has a fixed point	T1	Brouwer / Schauder	classical	
 EXT-inner-auto	external	Every automorphism of a full matrix algebra is inner	L3.1	Skolem-Noether	classical	
 EXT-bgnp	external	A non-signalling bipartite unitary is a product	L3.1	Beckman, Gottesman, Nielsen, Preskill 2001	not_compared	Cross-check only; L3.1 is proved directly.
 EXT-unitary-span	external	Unitaries span the full matrix algebra	T6	linear algebra	classical	
 EXT-uhlmann	external	Two purifications of the same state are related by a unitary on the purifying system	L7.1	Uhlmann 1976	classical	
 EXT-schur	external	Unitarily covariant linear maps are spanned by id and X -> Tr(X) 1	T8.2	Schur's lemma	classical	
-EXT-aaronson2005	external	PostBQP = PP	T8.3	Aaronson 2005	not_compared	
+EXT-aaronson2005	external	PostBQP = PP	T8.3	Aaronson 2005	read_in_full	Checked 2026-11-30: Def. 1 (nonzero postselection probability), Thm. 4, Prop. 2 (upper bound via Hadamard + Toffoli, the gate set of T8.3).
 EXT-lloyd2011	external	P-CTC simulates PostBQP, postselecting on an event of nonzero probability	T8.3	Lloyd et al. 2011	partial	Fig. 4 numbers reproduced (LITERATURE_REPRODUCTION.md); the complexity construction is not compared line by line.
-EXT-aaronson-watrous	external	D-CTC computers decide exactly PSPACE, whichever fixed point is taken	T8.3	Aaronson & Watrous 2009	not_compared	
+EXT-aaronson-watrous	external	D-CTC computers decide exactly PSPACE, whichever fixed point is taken	T8.3	Aaronson & Watrous 2009	read_in_full	Checked 2026-11-30: correct answer required for every fixed point (Secs. 3, 4); upper bound Thm. 5 computes Lambda(sigma), which with sigma = 1/n is the fixed point the dctc fallback selects; lower bound Lemma 2 (Fortnow); rational amplitudes.
 EXT-covering	external	Covering homotopy property (S^2 -> RP^2 double cover)	T9	algebraic topology	classical	
 EXT-idp	external	Unambiguous discrimination of two pure states succeeds with probability 1 - c	T9	Ivanovic, Dieks, Peres	classical	Interpretation only.
 EXT-gellmann-hartle	external	Strong decoherence and generalized records	F-GH	Gell-Mann & Hartle, arXiv:1905.05859	read_in_full	
@@ -31,9 +31,9 @@ OPEN-several-loops	open	Computational power with several loops and records betwe
 OPEN-weak-loop-reading	open	PPS treats the loop's own weak reading of A as perfect	T3G		n/a	Not yet proved, item 1.
 OPEN-spacetime	open	Non-readout interactions, weak records and a continuum of events in spacetime; exact CTC vacua	T5		n/a	Open list after the process-matrix section.
 OPEN-qft	open	A field on a spacetime that itself contains the loop (no Hadamard state at a compactly generated Cauchy horizon, Kay-Radzikowski-Wald 1997); back-reaction inside the loop region	T10.1, T10.2		n/a	Not yet proved, item 6. The field as the CR system is settled by T10; FIELD_LOOP.md toy coupling is not local (T10.1).
-EXT-reeh-schlieder	external	The vacuum, and many states on curved spacetimes, is cyclic for every local algebra, hence separating for an algebra whose causal complement has interior	T10.1	Reeh & Schlieder 1961; Strohmaier, Verch & Wollenberg 2002	classical	Haag, Local Quantum Physics, II.5.3.
-EXT-type-iii	external	Local algebras of relativistic quantum fields are type III (type III_1 under general assumptions)	T10.3	Araki 1964; Buchholz, D'Antoni & Fredenhagen 1987; review Yngvason 2005	not_compared	
-EXT-split	external	Split property: a type I factor between A(O) and A(O~), not unique	T10.3	Doplicher & Longo 1984; Buchholz & Wichmann 1986	not_compared	Used only to say a state rule on N would depend on an arbitrary choice.
-EXT-fewster-verch	external	Observables of a quantum field are measured by local probes whose pointers are read	T10.2	Fewster & Verch, Commun. Math. Phys. 378 (2020)	not_compared	
+EXT-reeh-schlieder	external	The vacuum is cyclic for every local algebra (hence separating for an algebra whose causal complement has interior); also states with the analytic microlocal spectrum condition on real-analytic spacetimes	T10.1	Reeh & Schlieder 1961; Strohmaier, Verch & Wollenberg 2002	classical	Haag, Local Quantum Physics, II.5.3; SVW 2002 Thm. 5.4 (checked 2026-11-30, partly in summary).
+EXT-type-iii	external	Local algebras of relativistic quantum fields are type III (type III_1 under general assumptions)	T10.3	Araki 1964; Fredenhagen 1985; Buchholz & Verch 1996; review Yngvason 2005	partial	Checked 2026-11-30 via Yngvason 2005 and Tolksdorf-Verch 2018 Sec. 2.4. Corrected: type III_1 is Fredenhagen 1985 and Buchholz-Verch 1996, not BDF 1987 (hyperfiniteness).
+EXT-split	external	Split property: a type I factor between A(O) and A(O~), not unique	T10.3	Doplicher & Longo 1984; Buchholz & Wichmann 1986	partial	Existence confirmed (Yngvason 2005 eq. 25; Fewster 2016 Sec. 2); canonical factor of Doplicher-Longo is built with a reference vector (Fewster 2016 Sec. 2). Non-uniqueness not confirmed; T10.3 no longer claims it.
+EXT-fewster-verch	external	Observables of a quantum field are measured by local probes whose pointers are read	T10.2	Fewster & Verch, Commun. Math. Phys. 378 (2020)	partial	Introduction read 2026-11-30: probes are QFTs; induced observables localized in the causal hull of the coupling region. T10 requires the world-defining pointer to be type I (our addition).
 A-qft-net	assumption	Haag-Kastler net on a background without closed timelike curves; loop of finite dimension coupled by a unitary in A(L) x M_n	T10.1, T10.2		n/a	The loop is an external system, as in every earlier theorem.
 A-probe-records	assumption	Observations are made by probes that complete their records outside J+(L)	T10.2		n/a	

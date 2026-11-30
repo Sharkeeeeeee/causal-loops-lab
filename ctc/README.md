@@ -41,7 +41,7 @@ python -B ctc/tests/test_wormhole.py            # 10  time dilation with light c
 python -B ctc/tests/test_lightcone.py           # 26  light cones: Theorem 5 on random 1-3D spacetimes, a black hole, the backward-signal example
 ```
 
-350 tests in total (2026-11-30). Without qiskit, 3 gate-level hardware tests are skipped; without `opentimestamps-client`, 1 blockchain proof-parsing test is skipped.
+350 tests in total (2026-11-30). Without qiskit, 3 gate-level hardware tests are skipped; without the `opentimestamps` package, 2 blockchain tests are skipped.
 
 ## Regenerating results
 

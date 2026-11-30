@@ -52,7 +52,7 @@ The project changes its definitions as it learns. On 2026-11-27 the paradox-worl
 | `used_by` | ledger rows that rely on it |
 | `source_check` | for published results: `read_in_full`, `partial`, `not_compared` or `classical` (textbook level) |
 
-Three published results are marked `not_compared`: PostBQP = PP, D-CTC = PSPACE, and Deutsch's fixed point. Two of them carry Theorem 8(3). Theorem 10 adds three more: the type III structure theorem (it carries 10(3)), the split property and the Fewster–Verch measurement framework. They are the first to check against their sources before the arXiv note.
+Checked against their sources on 2026-11-30 (NOVELTY_CHECK.md, seventh round): PostBQP = PP and D-CTC = PSPACE (full text), Deutsch's fixed point (through Aaronson–Watrous), and the three results behind Theorem 10 (partly). One attribution was corrected (type III₁). Still `not_compared`: Beckman–Gottesman–Nielsen–Preskill, used only as a cross-check.
 
 ## Workflow
 

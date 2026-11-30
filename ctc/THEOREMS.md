@@ -595,9 +595,9 @@ Added 2026-11-30. Every earlier theorem has a finite-dimensional CR system. Here
 **Setting.**
 
 - *Field.* A net of von Neumann algebras A(O) on a globally hyperbolic spacetime (Minkowski space, or a curved spacetime without closed timelike curves), with Einstein causality: A(O₁) and A(O₂) commute when O₁ and O₂ are spacelike separated.
-- *State.* A vector Ω with the Reeh–Schlieder property: A(O)Ω is dense for every nonempty open O. The Minkowski vacuum has it (Reeh–Schlieder 1961), and so do many states on curved spacetimes (Strohmaier, Verch and Wollenberg 2002). It follows that Ω is also separating for A(L) whenever L′ has nonempty interior: XΩ = 0 with X ∈ A(L) implies X = 0.
+- *State.* A vector Ω with the Reeh–Schlieder property: A(O)Ω is dense for every nonempty open O. The Minkowski vacuum has it (Reeh–Schlieder 1961), and so do states satisfying the analytic microlocal spectrum condition on real-analytic curved spacetimes (Strohmaier, Verch and Wollenberg 2002, Theorem 5.4). It follows that Ω is also separating for A(L) whenever L′ has nonempty interior: XΩ = 0 with X ∈ A(L) implies X = 0.
 - *Loop.* As before, an abstract loop system of dimension n (the message). It meets the field in a bounded open region L by a unitary U ∈ A(L) ⊗ M_n. Then C = (id ⊗ Tr)U lies in A(L), and ‖C‖ ≤ n. L′ is the causal complement of L.
-- *Records.* Outcomes of probes, finite-dimensional systems that couple to the field in a region and whose pointers are then read (amplified). This is the measurement framework of Fewster and Verch 2020. A record "outside J⁺(L)" is one whose coupling and amplification both lie outside J⁺(L).
+- *Records.* Outcomes of probes: systems that couple to the field in a region and whose pointers are then read (amplified). To define worlds the pointer must be a type I system with countably many outcomes, for example an Unruh–DeWitt detector. Fewster and Verch 2020 give the general framework, with a probe that is itself a quantum field; there, the induced field observable is localized in the causal hull of the coupling region. A record "outside J⁺(L)" is one whose coupling and amplification both lie outside J⁺(L).
 
 **Theorem 10.**
 
@@ -611,7 +611,7 @@ Added 2026-11-30. Every earlier theorem has a finite-dimensional CR system. Here
    - in particular, every measurement of an observable of A(R), R ⊂ L′, made by a probe that completes its record in L′, has its no-loop statistics.
 
    The rule needs no density matrix. World r has the conditional state ω_r(X) = ω(E_r X E_r)/ω(E_r), with E_r the record projection; its output is ω_r(C†XC)/ω_r(C†C), and ω(E_r) is its weight.
-3. *The state rule is undefined for a field region.* The local algebras of relativistic quantum fields are type III (Araki 1964 for free fields; type III₁ in general, Buchholz, D'Antoni and Fredenhagen 1987). A type III algebra has no minimal projections, no normal pure states and no trace. So a field region has no density matrix and no eigenbasis, and the state rule (Theorem 7) and the state part of the mixed rule (Theorem 9) have nothing to act on. The split property gives a type I factor N with A(O) ⊂ N ⊂ A(Õ), but N is not unique, and the worlds would depend on that arbitrary choice. Worlds for fields must therefore come from records of type I systems (probes): the pointer rule, or the mixed rule applied to probe records.
+3. *The state rule is undefined for a field region.* The local algebras of relativistic quantum fields are type III (Araki 1964 for free fields; type III₁ under general assumptions, Fredenhagen 1985 and Buchholz–Verch 1996; review Yngvason 2005). A type III algebra has no minimal projections, no normal pure states and no trace. So a field region has no density matrix and no eigenbasis, and the state rule (Theorem 7) and the state part of the mixed rule (Theorem 9) have nothing to act on. The split property gives a type I factor N with A(O) ⊂ N ⊂ A(Õ). The canonical one (Doplicher and Longo 1984) is built from the inclusion together with a reference vector, so defining worlds through N would add that choice to the rule. Whether some choice of N could be singled out physically is not checked here. Worlds for fields must therefore come from records of type I systems (probes): the pointer rule, or the mixed rule applied to probe records.
 4. *An exact example.*
    - **Coupling.** A qubit loop coupled to a smeared free field by U = exp(−iλ σ_x ⊗ φ(f)). Then C = 2 cos(λφ(f)), and C†C is not a multiple of 𝟙 for λ ≠ 0.
    - **Notation.** For a quasi-free state and g spacelike to f, write s_f = ⟨φ(f)²⟩, s_g = ⟨φ(g)²⟩ and κ = ⟨φ(f)φ(g)⟩.
@@ -659,7 +659,13 @@ Added 2026-11-30. Every earlier theorem has a finite-dimensional CR system. Here
 - **The field toy's passive coupling is not local (1(d)).**
   - In [FIELD_LOOP.md](FIELD_LOOP.md) the beamsplitter's C maps the vacuum to a multiple of itself without being a multiple of 𝟙. A frequency-conserving coupling is a global idealization.
   - Its −Li₂(c)/Δ² is a statement about that idealization's loop weak values. A local coupling, as in 4, also excites the field outside the loop.
-- **D-CTC** is local here as everywhere: it is a channel on A(L).
+- **D-CTC** is local here: with an external finite-dimensional loop it always has a fixed point (Deutsch; Aaronson–Watrous 2009, Section 4.3) and acts as a channel on A(L). When the loop is instead a region of the field, Tolksdorf and Verch 2018 show that exact D-CTC solutions fail for states analytic in the energy, which have the Reeh–Schlieder property (only approximate, classically correlated solutions exist). The corresponding question for P-CTC and PPS with a field-region loop belongs to the open problem below.
+
+**Prior work** (NOVELTY_CHECK.md, seventh round).
+
+- The mechanism of 1(a) is known in AQFT: a *selective* local operation (a postselected Kraus operator) changes expectation values in the causal complement through Reeh–Schlieder correlations, while non-selective operations do not. Witten 2018 and Fewster–Verch 2020 discuss it, and causality is saved because the selection succeeds only at random. P-CTC removes that escape, because the rule itself imposes the selection. That application, the iff form, and PPS's repair were not found in the literature searched.
+- Tolksdorf and Verch 2018 use the same tools (Reeh–Schlieder, type III, split property) for the D-CTC condition, with the loop a field region. They do not treat P-CTC, and they do not analyse signalling.
+- 10(3) is a direct consequence of standard structure theorems. Applying it to the choice of world rule is specific to this project.
 
 **Not covered.**
 

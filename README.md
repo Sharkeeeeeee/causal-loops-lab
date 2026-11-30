@@ -11,6 +11,8 @@
 [![status](https://img.shields.io/badge/status-research%20prototype-6b6a63)](ROADMAP.md)
 [![AI assisted](https://img.shields.io/badge/AI-assisted-6b6a63)](#honesty-statement)
 
+> **For physicists:** the results are collected in a draft note, [paper/pps_note.tex](paper/pps_note.tex), with a [one-page summary](paper/ONE_PAGE.md). Statements and proofs are in [ctc/THEOREMS.md](ctc/THEOREMS.md), linked to code and tests by the [theorem ledger](ctc/ledger/README.md). Prior work found is in [ctc/NOVELTY_CHECK.md](ctc/NOVELTY_CHECK.md). Everything is AI-assisted and has not been reviewed externally. The blockchain and invitation experiments below are side projects; nothing in the note depends on them.
+
 [Roadmap](ROADMAP.md) · [Hypotheses](HYPOTHESIS.md) · [Theorems](ctc/THEOREMS.md) · [Hardware runs](ctc/hardware/README.md) · [Loop search](ctc/born_rule/README.md) · [Code and results](ctc/README.md) · [Outside perspectives](PERSPECTIVES.md)
 
 ## The question
