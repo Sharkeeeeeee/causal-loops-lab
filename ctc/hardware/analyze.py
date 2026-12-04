@@ -10,9 +10,10 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from experiments import (BY_NAME, RULES, consistency_rates, estimate, exact, fringe,  # noqa: E402
                          headline_values)
-from preregister import CRITERIA  # noqa: E402
+from hardware.preregister import CRITERIA  # noqa: E402
 
 NAMES = {'no_loop': 'no loop', 'p_ctc': 'P-CTC', 'past_preserving': 'past-preserving'}
 REPS = 300

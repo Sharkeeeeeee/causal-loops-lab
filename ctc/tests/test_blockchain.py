@@ -17,8 +17,9 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'blockchain'))
+sys.path.insert(0, str(HERE.parent))
 import chain  # noqa: E402
-import preregister  # noqa: E402
+from blockchain import preregister  # noqa: E402
 from protocol import (FIVE_SIGMA, K_BITS, N_TRIALS, PROTOCOL, analyze, answers, binom_sf, chance_table,  # noqa: E402
                       commitment, derive_bits, guess_hex, make_params, send_flags)
 from send import loop_messages  # noqa: E402

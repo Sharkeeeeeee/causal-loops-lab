@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from double_slit import ctc_double_slit, fringe_shift, idler_conditional, run_entangled, trace_out_first, visibility  # noqa: E402,E501
 from experiments import (BY_NAME, EXPERIMENTS, RULES, build_circuit, build_unitary_circuit,  # noqa: E402
                          estimate_from_tally, exact, fallback_matches_no_loop, fringe, headline_values, parse)
-from preregister import eraser_exact  # noqa: E402
+from hardware.preregister import eraser_exact  # noqa: E402
 
 try:
     import qiskit  # noqa: F401

@@ -335,8 +335,13 @@ class Lattice:
                 if len(e.qubits) != 2 or others[0] in inputs:
                     raise ValueError(f'{k}: not a two-qubit interaction with the outside')
                 V = e.gate if e.qubits[0] == q else SWAP @ e.gate @ SWAP
-                if len(operator_schmidt(V, 2, 2)[0]) == 1:
-                    continue                                 # a product gate reads nothing
+                A_ops, _ = operator_schmidt(V, 2, 2)
+                if len(A_ops) == 1:
+                    # a product gate reads nothing, but its local factor still rotates q's blocks
+                    if blocks is not None:
+                        u_q = A_ops[0] / np.sqrt(np.trace(A_ops[0].conj().T @ A_ops[0]).real / 2)
+                        blocks = [u_q @ P @ u_q.conj().T for P in blocks]
+                    continue
                 new = pointer_blocks(V, 2, 2)
                 if new is None:
                     raise ValueError(f'{k}: reads {q} in no basis (a non-readout interaction)')
@@ -446,7 +451,7 @@ class Lattice:
                     continue
                 F = self.bell(S)
                 g = np.linalg.norm(F) ** 2
-                out.append((w, S / np.sqrt(w) if g < TOL * w else F / np.sqrt(g)))   # D-CTC fallback = no loop here
+                out.append((w, S / np.sqrt(w) if g < TOL * w else F / np.sqrt(g)))   # open-loop fallback (Theorem 8)
             return out
         raise ValueError(name)
 

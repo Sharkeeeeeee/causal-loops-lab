@@ -81,10 +81,13 @@ def analyze(data):
     se = max(se_pairs, se_shots)
     mean = float(s.mean())
     z = mean / se
+    from scipy.stats import t as student_t
+    t_crit = float(student_t.ppf(0.975, n - 1)) if n > 1 else 1.96
+    half_width95 = max(t_crit * se_pairs, 1.96 * se_shots)
     verdict = ('no deviation' if abs(z) < Z_NO_DEVIATION else
                'anomaly persists (error hunt and replication required)' if abs(z) >= Z_ANOMALY else 'inconclusive')
     return dict(S_mean=mean, se_pairs=se_pairs, se_shots=se_shots, se_used=se, z=z,
-                S_bound95=abs(mean) + 1.96 * se, verdict=verdict,
+                S_bound95=abs(mean) + half_width95, verdict=verdict,
                 odd_mean=float(o.mean()), odd_se=float(o.std(ddof=1) / np.sqrt(n)),
                 odd_positive=int(np.sum(o > 0)), per_pair=rows)
 

@@ -8,12 +8,16 @@ A(L). The field is in a state with the Reeh-Schlieder property (the Minkowski va
          two loop settings are told apart from any spacelike region unless their C^dag C are
          proportional. A local C != 0 never annihilates the vacuum, so the vacuum has no paradox world.
   10(2)  PPS with worlds = records of probes completed outside J+(L) keeps every such record's
-         statistics, for any field and any state.
+         statistics (no Alice -> Bob signalling on those records), for any field and any state;
+         HOWEVER, whenever C Omega is cyclic for A(L) and P-CTC would alter a probe's distribution,
+         that probe's presence or basis choice changes the state on A(L) (Bob -> Alice superluminal
+         signalling — the field-theory version of Theorem 4's outside-split counterexample).
   10(3)  The state rule needs a density matrix of the input region; local algebras of relativistic
-         fields (type III) have none, so only record-based rules are defined for fields.
+         fields (type III) have none, so it is undefined for a field region. Combined with 10(1)-(2),
+         a local nontrivial postselected loop on the vacuum faces a genuine QFT trilemma.
   10(4)  Exact example: a qubit loop coupled by U = exp(-i lam sigma_x phi(f)), so C = 2 cos(lam phi(f)).
          For a quasi-free state, with s_f = <phi(f)^2>, s_g = <phi(g)^2>, kappa = <phi(f) phi(g)> and g
-         spacelike to f, P-CTC gives
+         commuting with f (spacelike, or equal-time Gaussian smearings), P-CTC gives
              <phi(g)^2>' = s_g - (2 lam kappa)^2 e^{-2 lam^2 s_f} / (1 + e^{-2 lam^2 s_f}),
          and the density of a phi(g) reading becomes
              p'(y) = p(y) [1 + cos(2 lam kappa y / s_g) e^{-2 lam^2 (s_f - kappa^2 / s_g)}] / (1 + e^{-2 lam^2 s_f}).
@@ -156,6 +160,11 @@ def random_state(d_l, d_r, rng, schmidt_rank=None):
     ul = np.linalg.qr(rng.normal(size=(d_l, d_l)) + 1j * rng.normal(size=(d_l, d_l)))[0]
     ur = np.linalg.qr(rng.normal(size=(d_r, d_r)) + 1j * rng.normal(size=(d_r, d_r)))[0]
     return sum(lam[i] * np.kron(ul[:, i], ur[:, i]) for i in range(k))
+
+
+def reduced_l(psi_or_rho, d_l, d_r):
+    rho = psi_or_rho if psi_or_rho.ndim == 2 else np.outer(psi_or_rho, psi_or_rho.conj())
+    return np.einsum('ijkj->ik', rho.reshape(d_l, d_r, d_l, d_r))
 
 
 def reduced_r(psi_or_rho, d_l, d_r):

@@ -87,7 +87,7 @@ The φ at which each experiment starts to constrain (ε < 1): Kauten laser 0.37,
 - **Whether laser light counts as an "isolated pure state".** Here the loop is assumed to act on every photon, so the laser data apply. If loops act only on genuine single-particle states, the single-photon bound (about 50 times weaker) should be used.
 - **Reliability of the data.** Kauten 2017's definition and numbers were read from the original, but the table extraction was messy and splitting values from errors is our interpretation. Sinha, Jin and Park were read only at abstract level, using the orders of magnitude given there. Kauten cites Park's result as 0.001 ± 0.003, which does not exactly match Park's abstract. Cotter et al. 2017 (molecule interference) could not be obtained and is not included.
 - **Corrected references.** The arXiv numbers first given for Jin, Park and Cotter were wrong and have been replaced by verified ones (no arXiv version of Cotter was found).
-- **IBM qubits are only approximately isolated,** and the test checks the class of models with Z-basis loop coupling.
+- **IBM qubits are only approximately isolated,** and the test checks the class of models with Z-basis loop coupling. Because group B applies the recording `cx` after state preparation (`sx` / `x`+`sx`), the bound constrains loops acting in the window between the `cx` and measurement (not loops acting purely during preparation before `cx`).
 - **This is not direct evidence about time loops.** Even if a deviation were measured one day, many mundane explanations (detector nonlinearity, calibration errors) would have to be excluded first.
 
 ## The direct pure-vs-recorded test (done; see the top)

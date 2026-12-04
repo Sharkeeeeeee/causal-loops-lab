@@ -9,7 +9,8 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'timeless'))
-from lightcone import I2, LOOP_INPUTS, alice_alone, black_hole, bob_and_alice, random_spacetimes  # noqa: E402
+from lightcone import (BELL, CNOT, Event, H, I2, LOOPS as LOOP_GATES, LOOP_INPUTS, Lattice, X,  # noqa: E402
+                       alice_alone, black_hole, bob_and_alice, random_spacetimes)
 
 ATOL = 1e-9
 LOOPS = ('refusal', 'swap_write')
@@ -319,6 +320,19 @@ class BlackHole(unittest.TestCase):
             h = s.history('pps', s.protected(d))
             self.assertAlmostEqual(s.prob(h, 'rec_b'), 0.5, delta=ATOL)
             self.assertLess(outside_deviation(s, h, ref, s.cuts), ATOL)
+
+    def test_two_qubit_product_gate_rotates_pointer_blocks(self):
+        """A two-qubit product gate H (x) X after a Z readout rotates the input's pointer blocks to X."""
+        wl = {q: [(0, 0), (6, 0)] for q in ('a', 'b', 'log', 'm', 'p')}
+        ev = [Event('P', 0, ('a',), H), Event('R', 1, ('a', 'b'), CNOT),
+              Event('G', 2, ('a', 'b'), np.kron(H, X)), Event('M', 0, ('m', 'p'), BELL),
+              Event('L', 3, ('a', 'log', 'm'), LOOP_GATES['refusal']), Event('F', 5, ('m', 'p'))]
+        s = Lattice(wl, ev, {'b': 'R'})
+        blocks = s.pointer_blocks_of()['a']
+        xp = np.array([[0.5, 0.5], [0.5, 0.5]], complex)
+        xm = np.array([[0.5, -0.5], [-0.5, 0.5]], complex)
+        self.assertTrue(any(np.allclose(P, xp, atol=ATOL) for P in blocks))
+        self.assertTrue(any(np.allclose(P, xm, atol=ATOL) for P in blocks))
 
 
 if __name__ == '__main__':

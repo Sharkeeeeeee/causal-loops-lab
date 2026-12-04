@@ -17,7 +17,7 @@ python -B ctc/tests/test_past_preserving.py     #  9  past-preserving selection,
 python -B ctc/tests/test_decoherence.py         #  6  decoherence-defined record basis
 python -B ctc/tests/test_theorems.py            # 11  every theorem in THEOREMS.md on random circuits
 python -B ctc/tests/test_records.py             # 11  Theorem 4: record basis from the interaction, no-signalling
-python -B ctc/tests/test_readouts.py            # 10  Theorem 4a-4c: incompatible, coarse and weak readouts
+python -B ctc/tests/test_readouts.py            # 12  Theorem 4a-4c: incompatible, coarse and weak readouts
 python -B ctc/tests/test_computational_power.py #  5  PPS equals P-CTC on definite inputs
 python -B ctc/tests/test_hartle.py              #  1  PPS vs Hartle 1994, Eqs. (5.5)–(5.6)
 python -B ctc/tests/test_hardware.py            #  8  hardware circuits and estimators (3 need qiskit)
@@ -33,15 +33,15 @@ python -B ctc/tests/test_quantum_h1h2.py        #  4  Theorems 1Q, 2Q: Theorems 
 python -B ctc/tests/test_theorem3_general.py    #  9  Lemmas 3.1-3.2: Theorem 3 for every U that does not act back
 python -B ctc/tests/test_fallback.py            #  8  Theorem 8: the paradox-world fallback from a noisy loop; PP vs PSPACE
 python -B ctc/tests/test_mixed_rule.py          #  6  Theorem 9: jumps of single-basis rules; the mixed world rule
-python -B ctc/tests/test_qft.py                 # 17  Theorem 10: a quantum field as the CR system (P-CTC nonlocal, PPS keeps records)
+python -B ctc/tests/test_qft.py                 # 18  Theorem 10: a quantum field as the CR system (QFT causality trilemma)
 python -B ctc/tests/test_uniqueness.py          # 11  Theorem 6: is PPS the only rule? (counterexample to the first conjecture; solution space)
 python -B ctc/tests/test_operation_linearity.py  #  5  is PPS linear in the loop's own operation? (process matrices)
 python -B ctc/tests/test_decoherent_histories.py # 5  Theorem 4's records vs Gell-Mann-Hartle strong decoherence
 python -B ctc/tests/test_wormhole.py            # 10  time dilation with light clocks, a wormhole time machine, the loop on it
-python -B ctc/tests/test_lightcone.py           # 26  light cones: Theorem 5 on random 1-3D spacetimes, a black hole, the backward-signal example
+python -B ctc/tests/test_lightcone.py           # 27  light cones: Theorem 5 on random 1-3D spacetimes, a black hole, the backward-signal example
 ```
 
-350 tests in total (2026-11-30). Without qiskit, 3 gate-level hardware tests are skipped; without the `opentimestamps` package, 2 blockchain tests are skipped.
+354 tests in total (2026-12-01). Without qiskit, 3 gate-level hardware tests are skipped; without the `opentimestamps` package, 2 blockchain tests are skipped.
 
 ## Regenerating results
 

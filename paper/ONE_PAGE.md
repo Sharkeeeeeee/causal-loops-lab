@@ -1,6 +1,6 @@
 # Past-preserving selection: a causal rule for postselected time loops — one-page summary
 
-Steven Li (undergraduate student, Taiwan). Prepared with substantial AI assistance (Claude); no external review yet. Draft note: `paper/pps_note.tex`. Code, 350 tests and full proofs: https://github.com/Sharkeeeeeee/causal-loops-lab
+Steven Li (undergraduate student, Taiwan). Prepared with substantial AI assistance (Claude); no external review yet. Draft note: `paper/pps_note.tex`. Code, 354 tests and full proofs: https://github.com/Sharkeeeeeee/causal-loops-lab
 
 **Problem.** The postselected model of closed timelike curves (P-CTC; Bennett–Schumacher, Svetlichny, Lloyd et al. 2011) outputs Cρ C†/Tr[CρC†] with C = Tr_loop U. It agrees with path integrals and with Hartle's 1994 framework, but its global normalization lets a loop change the probabilities of records in its past and at spacelike separation.
 
@@ -13,10 +13,10 @@ Steven Li (undergraduate student, Taiwan). Prepared with substantial AI assistan
 3. **Uniqueness inside a world.** Assume the output is linear in the interaction (superposition of histories), covariant under local unitaries before and after the loop, and invariant under relabelling the loop. Then the rule is c·Tr_loop U, i.e. PPS. Without linearity, "history counting" satisfies every other condition and differs (4/5 vs 2/3 in an example).
 4. **Paradox worlds and power.** A vanishing loop noise with no preferred basis gives the open loop (cut, fed 𝟙/n) as the output of worlds without a consistent history. With one loop and a recorded input, PPS decides exactly PP; a D-CTC fallback would give PSPACE.
 5. **Choice of worlds.** Rules that pick a single basis of worlds must jump (a topological obstruction: S² → RP² is not null-homotopic). The mixture (1 − c)·pointer + c·state, with c the record overlap, is continuous for two-outcome readouts.
-6. **Quantum fields** (algebraic QFT, loop external). By Reeh–Schlieder, P-CTC changes every region spacelike to the loop unless C†C ∝ 𝟙, and the vacuum supplies the entanglement. In a free-field example the change falls as r⁻⁴ and never vanishes. PPS keeps every probe record outside J⁺(loop), for any field and state. A rule based on the reduced state is undefined there (type III).
+6. **Quantum fields** (algebraic QFT, loop external): a causality trilemma. By Reeh–Schlieder, P-CTC signals from the loop region L to every spacelike region R ⊂ L′ unless C†C ∝ 𝟙, with the vacuum supplying the entanglement (in a free-field example the change falls as r⁻⁴ and never vanishes). PPS with worlds defined by probe records completed outside J⁺(L) preserves those records' statistics (no L → L′ signalling), but lets a spacelike probe signal back to L (L′ → L) whenever P-CTC would alter it. A loop-side reduced-state rule is undefined because local algebras are type III.
 7. **Hardware.** On ibm_kingston, with predictions fixed before submission, all 21 criteria pass. This shows the quantities are measurable, not which rule nature uses.
 
-**Not settled.** The linearity assumption is assumed, not derived. The mixed rule does not yet cover unequal overlaps. PPS is discontinuous as C|k⟩ → 0. Several loops are untreated. So is a field on a spacetime that itself contains the loop.
+**Not settled.** The linearity assumption is assumed, not derived. The mixed rule does not yet cover unequal overlaps. PPS is discontinuous as C|k⟩ → 0. No two-way non-signalling version of PPS is found for a nontrivial local loop coupled to a Reeh–Schlieder vacuum (Result 6). Several loops are untreated. So is a field on a spacetime that itself contains the loop.
 
 **Closest prior work found.** Hartle 1994 (the within-world rule); Devin 2014, arXiv:1405.6632 (an ad hoc "insulation rule": renormalize only inside sub-ensembles of fixed weight, defined by whether a time machine acts; it still reweights recorded outcomes inside them); Anderson 1995 (causality by dropping the selection); Kent 2005 and Helou–Chen 2017 (record-conditioned nonlinearity without signalling, no time loops); Tolksdorf–Verch 2018 (D-CTC in AQFT). The citers of Anderson and Kent were screened. Nothing found proposes PPS.
 

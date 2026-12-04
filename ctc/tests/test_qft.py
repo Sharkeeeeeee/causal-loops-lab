@@ -4,7 +4,9 @@
          and two settings are told apart unless their C^dag C are proportional. A local C != 0 never
          annihilates the vacuum. (Lattice analogue: a pure state of full Schmidt rank is cyclic and
          separating, as the Reeh-Schlieder theorem makes the vacuum.)
-  10(2)  PPS with worlds = probe records completed outside J+(L) keeps their statistics; D-CTC is local.
+  10(2)  PPS with worlds = probe records completed outside J+(L) keeps their statistics (Alice -> Bob),
+         but lets an outside probe signal superluminally back to L (Bob -> Alice) whenever P-CTC would
+         have changed those records; D-CTC is two-way local.
   10(3)  A field region has no world of nonzero weight: on a lattice, the heaviest eigenvector of a
          block's state loses all weight and the entropy grows as (1/3) ln(1/a) as the spacing a -> 0.
   10(4)  Exact free-field example, checked in Fock space; the 3 + 1 massless two-point function; the
@@ -25,7 +27,7 @@ from models import partial_trace_operator_loop  # noqa: E402
 from qft import (block_entropy, c_of, chain_block_spectrum, dctc_on_l, function_of, future_density,  # noqa: E402
                  largest_world_weight, loop_coupling, massless_two_point, massless_two_point_numeric,
                  pctc_density, pctc_on_l, pctc_signal, pctc_variance, pps_with_records, random_state,
-                 record_probabilities, reduced_r, two_mode_field)
+                 record_probabilities, reduced_l, reduced_r, two_mode_field)
 
 RNG = np.random.default_rng(1010)
 ATOL = 1e-10
@@ -104,7 +106,7 @@ class PCTCIsNonlocal(unittest.TestCase):
         self.assertGreater(np.abs(C[:6, :6] - C[0, 0] * np.eye(6)).max(), 1e-2)
 
 
-class PPSIsLocal(unittest.TestCase):
+class PPSProbeRecords(unittest.TestCase):
     def test_probe_records_outside_keep_their_statistics(self):
         for d_l, d_r in ((2, 3), (3, 3)):
             for _ in range(6):
@@ -123,8 +125,29 @@ class PPSIsLocal(unittest.TestCase):
         psi = random_state(d_l, d_r, RNG)
         U = haar(6)
         out, _ = pps_with_records(U, psi, d_l, d_r, 2, haar(3))
-        red_l = lambda r: np.einsum('ijkj->ik', r.reshape(d_l, d_r, d_l, d_r))   # noqa: E731
-        self.assertGreater(np.abs(red_l(out) - red_l(np.outer(psi, psi.conj()))).max(), 1e-3)
+        self.assertGreater(np.abs(reduced_l(out, d_l, d_r) - reduced_l(psi, d_l, d_r)).max(), 1e-3)
+
+    def test_outside_probe_signals_to_the_loop_region(self):
+        """Theorem 10(2b): splitting worlds on Bob's spacelike probe records in R lets Bob signal
+        superluminally to Alice in L, both by turning the probe on/off and by switching probe basis.
+        Only when C^dag C is proportional to 1 (product U) does the signal vanish."""
+        d_l, d_r = 3, 3
+        psi = random_state(d_l, d_r, RNG)
+        U = haar(2 * d_l)
+        C = c_of(U, d_l, 2)
+        B1, B2 = haar(d_r), haar(d_r)
+        rho_l_nop = reduced_l(pctc_on_l(C, psi, d_l, d_r), d_l, d_r)
+        rho_l_b1 = reduced_l(pps_with_records(U, psi, d_l, d_r, 2, B1)[0], d_l, d_r)
+        rho_l_b2 = reduced_l(pps_with_records(U, psi, d_l, d_r, 2, B2)[0], d_l, d_r)
+        self.assertGreater(np.abs(rho_l_b1 - rho_l_nop).max(), 1e-3)
+        self.assertGreater(np.abs(rho_l_b1 - rho_l_b2).max(), 1e-3)
+        U_prod = np.kron(haar(d_l), haar(2))
+        C_prod = c_of(U_prod, d_l, 2)
+        np.testing.assert_allclose(
+            reduced_l(pps_with_records(U_prod, psi, d_l, d_r, 2, B1)[0], d_l, d_r),
+            reduced_l(pctc_on_l(C_prod, psi, d_l, d_r), d_l, d_r),
+            atol=ATOL,
+        )
 
     def test_dctc_is_local(self):
         psi = random_state(2, 3, RNG)
@@ -195,13 +218,22 @@ class FreeField(unittest.TestCase):
         psi, X, Y = two_mode_field(0.4, 0.6, 0.2, n)
         a = np.diag(np.sqrt(np.arange(1, n)), 1)
         q = (a + a.T) / np.sqrt(2)
+        p_op = 1j * (a.T - a) / np.sqrt(2)
         U = loop_coupling(q, 1.2)                                   # field mode at f only, x loop qubit
-        B = np.linalg.eigh(q)[1]                                    # record: a reading of phi(g)
-        p0 = record_probabilities(np.outer(psi, psi.conj()), n, n, B)
-        out, w = pps_with_records(U, psi, n, n, 2, B)
-        np.testing.assert_allclose(record_probabilities(out, n, n, B), p0, atol=1e-9)
-        pc = record_probabilities(pctc_on_l(c_of(U, n, 2), psi, n, n), n, n, B)
+        B_q = np.linalg.eigh(q)[1]                                  # record: a reading of phi(g)
+        B_p = np.linalg.eigh(p_op)[1]                               # incompatible record: pi(g)
+        p0 = record_probabilities(np.outer(psi, psi.conj()), n, n, B_q)
+        out_q, w = pps_with_records(U, psi, n, n, 2, B_q)
+        np.testing.assert_allclose(record_probabilities(out_q, n, n, B_q), p0, atol=1e-9)
+        pc = record_probabilities(pctc_on_l(c_of(U, n, 2), psi, n, n), n, n, B_q)
         self.assertGreater(np.abs(pc - p0).max(), 1e-3)
+        # Bob -> Alice signalling in the free-field example: measuring phi(g) vs pi(g) or nothing shifts <phi(f)^2>
+        out_p, _ = pps_with_records(U, psi, n, n, 2, B_p)
+        var_q = np.trace(reduced_l(out_q, n, n) @ q @ q).real
+        var_p = np.trace(reduced_l(out_p, n, n) @ q @ q).real
+        var_nop = np.trace(reduced_l(pctc_on_l(c_of(U, n, 2), psi, n, n), n, n) @ q @ q).real
+        self.assertGreater(abs(var_q - var_p), 1e-3)
+        self.assertGreater(abs(var_q - var_nop), 1e-3)
 
     def test_the_massless_two_point_function(self):
         for r in (0.3, 1.0, 2.5, 6.0):

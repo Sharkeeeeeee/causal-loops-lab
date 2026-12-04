@@ -15,7 +15,7 @@ EXT-idp	external	Unambiguous discrimination of two pure states succeeds with pro
 EXT-gellmann-hartle	external	Strong decoherence and generalized records	F-GH	Gell-Mann & Hartle, arXiv:1905.05859	read_in_full	
 EXT-araujo	external	A non-signalling P-CTC is a process matrix; linearity condition	F-lin	Araujo, Guerin, Baumeler, PRA 96, 052315 (2017)	partial	Citation corrected 2026-11-24 (NOVELTY_CHECK).
 A-same-basis	assumption	Every interaction that correlates A with the outside reads A in the same basis	T4		n/a	Relaxed by T4a, P4b, T7.
-A-T5-premises	assumption	Before R: every interaction of an input is a readout, blocks are rank one, inputs do not interact with each other	T5		n/a	
+A-T5-premises	assumption	Pure product initial state; before R every interaction of an input is a readout, blocks are rank one, inputs do not interact with each other	T5		n/a	
 A-U1	assumption	Past preservation: each world keeps its no-loop weight	T6		n/a	
 A-U2	assumption	Amplitude form: world output L(U) psi / ||L(U) psi|| with L linear (superposition of histories)	T6		n/a	The substantive assumption; excludes D-CTC-like mixed outputs.
 A-U3	assumption	Composition: L((W1 x 1) U (W2 x 1)) = W1 L(U) W2	T6		n/a	
@@ -23,15 +23,15 @@ A-U4	assumption	Loop relabelling invariance: L((1 x V) U (1 x V^dag)) = L(U)	T6,
 A-state-complete	assumption	The worlds are a function of the state on the outside slice, not of its history	L7.1, T7		n/a	Opposite choice to the pointer rule; see OPEN-record-rule.
 A-outside-unitaries	assumption	Any unitary on the outside systems is a possible outside operation	L7.1		n/a	
 A-R	assumption	When the state determines a basis with perfect outside records, those are the worlds	T7		n/a	
-A-basis-free-noise	assumption	Loop noise has no preferred basis	T8.2		n/a	
+A-basis-free-noise	assumption	Non-trivial loop noise (N != id) has no preferred basis	T8.2		n/a	
 OPEN-record-rule	open	State completeness vs history dependence (pointer vs state rule); a general mixed rule for unequal overlaps / several readouts	T7, T9, F4c		n/a	THEOREMS.md, Not yet proved, item 2.
 OPEN-superposed-order	open	A superposed order of two incompatible readouts	T4a		n/a	Disappears under the state rule.
 OPEN-discontinuity	open	PPS is discontinuous as C|k> -> 0	T8.1, T8.2		n/a	Not yet proved, item 3.
 OPEN-several-loops	open	Computational power with several loops and records between them	T8.3		n/a	Not yet proved, item 5.
 OPEN-weak-loop-reading	open	PPS treats the loop's own weak reading of A as perfect	T3G		n/a	Not yet proved, item 1.
 OPEN-spacetime	open	Non-readout interactions, weak records and a continuum of events in spacetime; exact CTC vacua	T5		n/a	Open list after the process-matrix section.
-OPEN-qft	open	A field on a spacetime that itself contains the loop (no Hadamard state at a compactly generated Cauchy horizon, Kay-Radzikowski-Wald 1997); back-reaction inside the loop region	T10.1, T10.2		n/a	Not yet proved, item 6. The field as the CR system is settled by T10; FIELD_LOOP.md toy coupling is not local (T10.1).
-EXT-reeh-schlieder	external	The vacuum is cyclic for every local algebra (hence separating for an algebra whose causal complement has interior); also states with the analytic microlocal spectrum condition on real-analytic spacetimes	T10.1	Reeh & Schlieder 1961; Strohmaier, Verch & Wollenberg 2002	classical	Haag, Local Quantum Physics, II.5.3; SVW 2002 Thm. 5.4 (checked 2026-11-30, partly in summary).
+OPEN-qft	open	QFT causality trilemma (no two-way non-signalling PPS found for a nontrivial local loop on a Reeh-Schlieder vacuum); field on a spacetime containing the loop (no Hadamard state, Kay-Radzikowski-Wald 1997); back-reaction inside the loop region	T10.1, T10.2, T10.3		n/a	Not yet proved, item 6. FIELD_LOOP.md toy coupling is not local (T10.1).
+EXT-reeh-schlieder	external	The vacuum is cyclic for every local algebra (hence separating for an algebra whose causal complement has interior); also states with the analytic microlocal spectrum condition on real-analytic spacetimes	T10.1, T10.2	Reeh & Schlieder 1961; Strohmaier, Verch & Wollenberg 2002	classical	Haag, Local Quantum Physics, II.5.3; SVW 2002 Thm. 5.4 (checked 2026-11-30, partly in summary).
 EXT-type-iii	external	Local algebras of relativistic quantum fields are type III (type III_1 under general assumptions)	T10.3	Araki 1964; Fredenhagen 1985; Buchholz & Verch 1996; review Yngvason 2005	partial	Checked 2026-11-30 via Yngvason 2005 and Tolksdorf-Verch 2018 Sec. 2.4. Corrected: type III_1 is Fredenhagen 1985 and Buchholz-Verch 1996, not BDF 1987 (hyperfiniteness).
 EXT-split	external	Split property: a type I factor between A(O) and A(O~), not unique	T10.3	Doplicher & Longo 1984; Buchholz & Wichmann 1986	partial	Existence confirmed (Yngvason 2005 eq. 25; Fewster 2016 Sec. 2); canonical factor of Doplicher-Longo is built with a reference vector (Fewster 2016 Sec. 2). Non-uniqueness not confirmed; T10.3 no longer claims it.
 EXT-fewster-verch	external	Observables of a quantum field are measured by local probes whose pointers are read	T10.2	Fewster & Verch, Commun. Math. Phys. 378 (2020)	partial	Introduction read 2026-11-30: probes are QFTs; induced observables localized in the causal hull of the coupling region. T10 requires the world-defining pointer to be type I (our addition).

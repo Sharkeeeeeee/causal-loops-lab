@@ -251,6 +251,7 @@ In the timeless picture, slices that contain all of R carry the rule's state, an
 
 **Theorem 5.** Suppose:
 
+- the initial state before all events is a pure product state across the qubits;
 - every interaction of an input with another qubit before R is a readout of the input (Lemma 2);
 - the readouts leave rank-one blocks, or none (the input was never read);
 - inputs do not interact with each other before R.
@@ -466,7 +467,7 @@ Then the worlds are the eigenvectors of ρ_A. In a degenerate eigenspace the sta
 - Theorem 5 still holds, because its proof needs only a fixed channel on the inputs.
 - Inside each world the rule is Theorem 6.
 
-**Not the rule of DECOHERENCE.md.** That rule used the conditional state ρ_{S|e}, which depends on the outside's record e and therefore on outside choices; ρ_A does not. The state rule is nonlinear in ρ_A, but it has no preparation problem, because it is a function of ρ_A itself, whatever ensemble produced it.
+**Not the rule of DECOHERENCE.md.** That rule used the conditional state ρ_{S|e}, which depends on the outside's record e and therefore on outside choices; ρ_A does not. Because the state rule depends nonlinearly on ρ_A, it still suffers from the preparation problem (Cavalcanti–Menicucci–Pienaar 2012) whenever a classical (proper) mixture of pure preparations yields a different average than evaluating the rule on the mixed density matrix ρ_A (for example, a fair coin preparing |0⟩ or |1⟩ averages to P(a = 0) = 0.5 under the one_way loop, whereas evaluating the state rule on ρ_A = 𝟙/2 gives 1; see also the fair recorded coin failure in the recheck below).
 
 **The price, on each side.** The two safe rules disagree only where records are weak or ρ_A is degenerate.
 
@@ -527,7 +528,7 @@ Added 2026-11-27. Theorem 6 left one freedom: the output of a world |k⟩ with C
 **Theorem 8.**
 
 1. *Limit.* As ε → 0, PPS_ε tends to PPS in every world with C|k⟩ ≠ 0, with trace distance at most ε / ((1 − ε)‖C|k⟩‖²). In a world with C|k⟩ = 0, PPS_ε does not depend on ε: it outputs what the noise alone lets through.
-2. *Uniqueness.* If the noise has no preferred loop basis, N(WXW†) = W N(X) W† for every loop unitary W (the relabelling invariance (U4) of Theorem 6, applied to the noise), then N is depolarizing, and the paradox-world output is the **open loop**: σ_k = Tr_L[U(|k⟩⟨k|⊗𝟙/n)U†], the loop cut and fed a uniformly random message.
+2. *Uniqueness.* If the noise N ≠ id has no preferred loop basis, N(WXW†) = W N(X) W† for every loop unitary W (the relabelling invariance (U4) of Theorem 6, applied to the noise), then its non-trivial part is depolarizing, and the paradox-world output is the **open loop**: σ_k = Tr_L[U(|k⟩⟨k|⊗𝟙/n)U†], the loop cut and fed a uniformly random message.
 3. *Computational power.* For decision problems with a classical (recorded) input, one loop, and gates with algebraic amplitudes such as Hadamard and Toffoli: with the open-loop fallback PPS decides exactly **PP** (= PostBQP); with the D-CTC fallback, exactly **PSPACE**.
 
 *Proof.*
@@ -556,13 +557,13 @@ Added 2026-11-27. The pointer rule (Theorem 4) and the state rule (Theorem 7) ea
 
 1. *A state-only rule must jump.* If a rule depends only on ρ_A, never signals, and satisfies (R) of Theorem 7, it is discontinuous at ρ_A = 𝟙/d, for every loop whose output depends on the basis of worlds.
 2. *A single-basis history rule must jump.* Take a qubit input in a pure state ψ before a readout of record overlap c in the pointer basis Z. No rule that assigns one orthonormal basis, continuously in (ψ, c), can give the basis {ψ, ψ⊥} at c = 1 (no record: the fresh rule) and the pointer basis at c = 0 (perfect record: (R)).
-3. *A mixed rule does not jump on this family.* Φ = (1 − c)·Φ_pointer + c·Φ_state never signals, equals the fresh rule (P-CTC) at c = 1 and the pointer rule at c = 0, and is continuous in (ψ, c).
+3. *A mixed rule does not jump on this family.* On this pure-input weak-readout family, Φ = (1 − c)·Φ_pointer + c·Φ_state permits no signalling between A and the readout system, equals the fresh rule (P-CTC) at c = 1 and the pointer rule at c = 0, and is continuous in (ψ, c).
 
 *Proof.*
 
 1. For t ≠ 0, ρ_A = 𝟙/d + tΔ, with Δ diagonal in a basis B with distinct entries, can be purified by perfect outside records in B; by state completeness and (R) the worlds are B. Approaching 𝟙/d along two bases B ≠ B′ gives two limits of the output, and no value at 𝟙/d matches both.
 2. An unordered orthonormal basis of a qubit is an axis, a point of RP². At c = 1 the rule is the map S² → RP², ψ ↦ axis(ψ), the double cover; at c = 0 it is constant. A continuous rule on S² × [0, 1] would be a homotopy between the two. By the covering homotopy property it would lift to a homotopy on S² from the identity or the antipodal map (degree ±1) to a constant map (degree 0), which is impossible.
-3. Both parts are fixed channels on A given the history (the readout fixes the pointer basis and c, and nothing done outside changes ρ_A), so their mixture is one too, and Theorem 0 applies. Under the premise of 4b, ρ_A = (1 − c)Δ_Z(ψψ†) + c ψψ†. At c = 1 the state part is P-CTC in a basis containing ψ; at c = 0 it has no weight. ρ_A is degenerate only at c = 0 with ψ unbiased, where the state part has weight 0; elsewhere its eigenvectors, and so the state part, vary continuously. ∎
+3. Given the readout history, Φ_pointer is a fixed CPTP channel on A (Theorem 0). Φ_state depends on the input state only through ρ_A, which no operation on the outside system can change (Lemma 7.1), and is trace-preserving on A, so neither party can signal through the mixture (note that Φ_state is nonlinear in ρ_A, so the mixture is not a fixed linear channel on arbitrary preparations and inherits the state rule's preparation problem for c > 0). Under the premise of 4b, ρ_A = (1 − c)Δ_Z(ψψ†) + c ψψ†. At c = 1 the state part is P-CTC in a basis containing ψ; at c = 0 it has no weight. ρ_A is degenerate only at c = 0 with ψ unbiased, where the state part has weight 0; elsewhere its eigenvectors, and so the state part, vary continuously. ∎
 
 Mixing is what escapes 2: the space of mixtures of splits is convex, so the topological obstruction disappears. 1 − c has a reading: it is the probability that an unambiguous measurement of the record would succeed (Ivanovic–Dieks–Peres). A weak record counts as a fact exactly as often as it could be read without error.
 
@@ -588,7 +589,7 @@ For a fair coin the state rule takes the X basis for every c > 0 (the weak recor
 
 *Checks:* `ctc/tests/test_mixed_rule.py`, 6 tests: the two directional limits at 𝟙/2 under the state rule; the record overlap; no signalling for random loops, records and outside operations; continuity from no record to a perfect one (steps below 0.01 on a grid of 101), with the fresh and pointer endpoints; the jumps of the single-basis rules on the same family; perfect records as under the pointer rule (`ctc/mixed_rule.py`).
 
-## Theorem 10: quantum fields (P-CTC is nonlocal, PPS keeps every record, the state rule is undefined)
+## Theorem 10: quantum fields (a causality trilemma: P-CTC signals L → L′, outside-probe PPS signals L′ → L, the state rule is undefined)
 
 Added 2026-11-30. Every earlier theorem has a finite-dimensional CR system. Here the CR system is a relativistic quantum field, in the algebraic setting, so no lattice or mode cutoff enters the proofs.
 
@@ -606,23 +607,21 @@ Added 2026-11-30. Every earlier theorem has a finite-dimensional CR system. Here
    - (b) Two loop settings C₁, C₂ give the same state on A(R) if and only if C₁†C₁/‖C₁Ω‖² = C₂†C₂/‖C₂Ω‖².
    - (c) If C ≠ 0, then CΩ ≠ 0: the vacuum has no paradox world.
    - (d) If CΩ is a multiple of Ω, then C is a multiple of 𝟙: a local coupling that leaves the vacuum alone does nothing.
-2. *PPS keeps every record outside J⁺(L).* Take the worlds to be the joint outcomes r of all probe records outside J⁺(L), and in world r apply P-CTC (the open loop if it fails). Then, for any field, any state of field and probes, and any probes:
-   - the joint distribution of those records is the no-loop distribution;
-   - in particular, every measurement of an observable of A(R), R ⊂ L′, made by a probe that completes its record in L′, has its no-loop statistics.
-
-   The rule needs no density matrix. World r has the conditional state ω_r(X) = ω(E_r X E_r)/ω(E_r), with E_r the record projection; its output is ω_r(C†XC)/ω_r(C†C), and ω(E_r) is its weight.
-3. *The state rule is undefined for a field region.* The local algebras of relativistic quantum fields are type III (Araki 1964 for free fields; type III₁ under general assumptions, Fredenhagen 1985 and Buchholz–Verch 1996; review Yngvason 2005). A type III algebra has no minimal projections, no normal pure states and no trace. So a field region has no density matrix and no eigenbasis, and the state rule (Theorem 7) and the state part of the mixed rule (Theorem 9) have nothing to act on. The split property gives a type I factor N with A(O) ⊂ N ⊂ A(Õ). The canonical one (Doplicher and Longo 1984) is built from the inclusion together with a reference vector, so defining worlds through N would add that choice to the rule. Whether some choice of N could be singled out physically is not checked here. Worlds for fields must therefore come from records of type I systems (probes): the pointer rule, or the mixed rule applied to probe records.
+2. *Outside-probe PPS protects records one way (L → L′) and signals the other way (L′ → L).* Take the worlds to be the joint outcomes r of probe records {E_r} completed outside J⁺(L), and in world r apply P-CTC (the open loop if it fails). Then:
+   - (a) for any field, any state of field and probes, and any probes, the joint distribution of those records is the no-loop distribution (in particular, every measurement of an observable of A(R), R ⊂ L′, made by a probe that completes its record in L′, keeps its no-loop statistics). The rule needs no density matrix: world r has conditional state ω_r(X) = ω(E_r X E_r)/ω(E_r), output ω_r(C†XC)/ω_r(C†C), and weight ω(E_r).
+   - (b) *Probe-to-loop signalling (no-go for outside splitting).* Whenever CΩ is cyclic for A(L) (in particular, if C is invertible in A(L), or for C = 2 cos(λφ(f)) below) and a spacelike probe {E_r} ⊂ A(R), R ⊂ L′, has outcome probabilities altered by P-CTC, defining worlds by {E_r} changes the post-loop state on A(L) relative to no probe. Thus an agent in R can signal superluminally to L by turning the probe on/off or changing the measured observable (the field-theory version of Theorem 4's "split on Bob's side" counterexample).
+3. *The state rule is undefined for a field region.* The local algebras of relativistic quantum fields are type III (Araki 1964 for free fields; type III₁ under general assumptions, Fredenhagen 1985 and Buchholz–Verch 1996; review Yngvason 2005). A type III algebra has no minimal projections, no normal pure states and no trace. So a field region has no density matrix and no eigenbasis, and the state rule (Theorem 7) and the state part of the mixed rule (Theorem 9) have nothing to act on. The split property gives a type I factor N with A(O) ⊂ N ⊂ A(Õ). The canonical one (Doplicher and Longo 1984) is built from the inclusion together with a reference vector, so defining worlds through N would add that choice to the rule. Whether some choice of N could be singled out physically is not checked here.
 4. *An exact example.*
    - **Coupling.** A qubit loop coupled to a smeared free field by U = exp(−iλ σ_x ⊗ φ(f)). Then C = 2 cos(λφ(f)), and C†C is not a multiple of 𝟙 for λ ≠ 0.
-   - **Notation.** For a quasi-free state and g spacelike to f, write s_f = ⟨φ(f)²⟩, s_g = ⟨φ(g)²⟩ and κ = ⟨φ(f)φ(g)⟩.
+   - **Notation.** For a quasi-free state and commuting smearings f, g (spacelike, or equal-time Gaussians as a smooth approximation to compactly supported smearings), write s_f = ⟨φ(f)²⟩, s_g = ⟨φ(g)²⟩ and κ = ⟨φ(f)φ(g)⟩.
    - **P-CTC gives:**
 
          ⟨φ(g)²⟩′ = s_g − (2λκ)² e^{−2λ²s_f} / (1 + e^{−2λ²s_f})
          p′(y) = p(y) [1 + cos(2λκy/s_g) e^{−2λ²(s_f − κ²/s_g)}] / (1 + e^{−2λ²s_f})
 
      where p is the no-loop Gaussian density of a φ(g) reading.
-   - **The future is reweighted.** Inside J⁺(L), a later φ(f) reading has density p(x) cos²(λx), renormalized.
-   - **3 + 1 massless field.** Take Gaussian smearings of width σ on one time slice, a distance r apart. Then κ = F(r/2σ)/(4π²σr) → 1/(4π²r²), where F is Dawson's integral.
+   - **The future is reweighted.** Inside J⁺(L), a later φ(f) reading has density p(x) cos²(λx), renormalized. Under outside-probe PPS, a probe reading φ(g) keeps its no-loop distribution, while switching that probe between φ(g) and π(g) (or off) shifts ⟨φ(f)²⟩ inside L (e.g. 0.1815 vs 0.1787 at s_f = 0.4, s_g = 0.6, κ = 0.2, λ = 1.2).
+   - **3 + 1 massless field.** Take equal-time Gaussian smearings of width σ on one time slice, a distance r apart. Then κ = F(r/2σ)/(4π²σr) → 1/(4π²r²), where F is Dawson's integral.
 
 *Proof.*
 
@@ -631,8 +630,8 @@ Added 2026-11-30. Every earlier theorem has a finite-dimensional CR system. Here
    - (b) The same argument with X = C₁†C₁/‖C₁Ω‖² − C₂†C₂/‖C₂Ω‖².
    - (c), (d) Ω is separating for A(L), and C and C − μ lie in A(L).
    - The divisions are allowed by (c). ∎
-2. Each world keeps its no-loop weight ω(E_r) by construction (U1), so the first claim holds. The construction uses only the conditional states, the operator C ∈ A(L) and, for the fallback, the open-loop map X ↦ (id ⊗ Tr/n)(U†XU). All of these are defined for any von Neumann algebra, so the rule exists for fields.
-   For the second claim: the probe can couple in R and complete its record inside L′, which is open, so the record lies outside J⁺(L). ∎
+2. (a) Each world keeps its no-loop weight ω(E_r) by construction (U1), so the first claim holds. The construction uses only the conditional states, the operator C ∈ A(L) and, for the fallback, the open-loop map X ↦ (id ⊗ Tr/n)(U†XU). All of these are defined for any von Neumann algebra, so the rule exists for fields. The probe can couple in R and complete its record inside L′, which is open, so the record lies outside J⁺(L).
+   (b) Let w_r = ω(E_r) > 0, Z_r = ω(E_r C†C)/w_r, Z = ω(C†C), and Y = Σ_r (Z_r⁻¹ − Z⁻¹) E_r ∈ A(R). By Einstein causality, for every A ∈ A(L), ω_PPS(A) − ω_P-CTC(A) = Σ_r (Z_r⁻¹ − Z⁻¹) ⟨Ω, E_r C† A C Ω⟩ = ⟨A† CΩ, Y CΩ⟩. If this vanishes for all A ∈ A(L) and CΩ is cyclic for A(L), then Y CΩ = 0. Since Y commutes with A(L), Y(A CΩ) = A(Y CΩ) = 0 on a dense set, forcing Y = 0 and hence Z_r = Z for every r. Thus whenever P-CTC alters the probe's outcome distribution (Z_r ≠ Z for some r), splitting worlds on {E_r} alters the post-loop state on A(L). For C = 2 cos(λφ(f)) in a Gaussian state, cos(λx) = 0 has spectral measure zero, so bounded functions of φ(f) approximate C⁻¹ in L², giving Ω ∈ cl(A(L)CΩ) and hence cyclicity of CΩ. ∎
 3. These are published structure theorems. Without minimal projections there is no rank-one world, and a normal state is not a vector state of A(O) itself. ∎
 4. Without records there is one world, so P-CTC applies.
    - φ(f) and φ(g) commute, so in a quasi-free state they have a joint Gaussian distribution with covariance [[s_f, κ], [κ, s_g]]; κ is real for spacelike separation.
@@ -645,10 +644,10 @@ Added 2026-11-30. Every earlier theorem has a finite-dimensional CR system. Here
   - In finite dimensions the counterexamples needed a Bell pair. Here 1(a) says the change is generic: it is absent only when C is proportional to an isometry, so that P-CTC acts on the field as one fixed local operation (as for a product U, which by Theorem 3 is not a loop input).
   - Size, for the example with 2λ²s = 1 (s = ⟨φ(f)²⟩ = ⟨φ(g)²⟩): ⟨φ(g)²⟩ changes by −0.43% at r = 5σ, −0.022% at 10σ and −8.4 × 10⁻⁷ at 40σ.
   - It falls as r⁻⁴ (from κ²) and never vanishes.
-- **PPS survives at the level of records, and that is the most any rule of this kind can give.**
-  - Theorem 5 promised more for qubits: the whole outside state is unchanged. Its proof needed inputs that were read or had never interacted (step 2).
-  - A field region is always entangled with its complement (Reeh–Schlieder), so that premise fails for fields. Inside a world, P-CTC then moves the unrecorded state of every spacelike region (1(a)).
-  - Any rule that uses P-CTC inside worlds (Theorem 6, (U2)) therefore protects records, not the unrecorded field. PPS protects every record, and every observation makes one.
+- **Together, 10(1)–(3) form a genuine QFT causality trilemma for PPS.**
+  - Theorem 5 avoided Bob → Alice signalling in finite dimensions by splitting on *Alice's* side (the pointer basis of local interactions reading A, or the eigenbasis of ρ_A).
+  - For a relativistic field in the vacuum, entanglement with L′ is built in (Reeh–Schlieder), not created by a readout on L. So: (i) global P-CTC signals L → L′ (10(1)); (ii) splitting on Bob's spacelike probe records in L′ protects those records from L, but creates L′ → L superluminal signalling (10(2b)), repeating Theorem 4's outside-split failure; and (iii) splitting on Alice's reduced state is undefined because A(L) is type III (10(3)).
+  - Thus, unlike finite dimensions under Theorem 4's premises, no two-way non-signalling version of PPS has been found for a nontrivial local loop coupled to a Reeh–Schlieder vacuum. Whether a split factor N or a dynamical local pointer basis on L can resolve this remains open.
 - **The world-rule question is partly settled for fields.** Of the two candidates, only the record-based one is defined (3). On a lattice, refining the spacing at fixed block size gives:
   - the block's entropy grows by (1/3) ln 2 per halving;
   - the largest eigenvalue of the block's state, the weight of the heaviest world the state rule could pick, shrinks by a fixed factor per halving and tends to 0;
@@ -683,7 +682,7 @@ Added 2026-11-30. Every earlier theorem has a finite-dimensional CR system. Here
   - settings with proportional C†C agree;
   - no state of full Schmidt rank is annihilated;
   - FIELD_LOOP.md's C fixes the vacuum without being trivial.
-- 2: PPS keeps random probe records exactly while P-CTC moves them; the future still changes; D-CTC is local.
+- 2: PPS keeps random probe records unchanged (L → L′) while P-CTC moves them; the future still changes; an outside probe's presence or basis choice signals back to L (L′ → L) whenever C†C is not proportional to 𝟙; D-CTC is local.
 - 3: the lattice continuum limit above.
 - 4:
   - the formulas against a Fock-space calculation (to 10⁻⁹);
@@ -717,10 +716,11 @@ The numbers for all rules come from the same shots, so the hardware results show
 5. **Computational power.** Theorem 8(3): with one loop and a recorded input, PPS decides exactly PP with the open-loop fallback, and exactly PSPACE with the D-CTC fallback ([PERSPECTIVES.md](../PERSPECTIVES.md), 1.5). Several loops with records between them: open.
 6. **Quantum fields.** *Settled with the field as the CR system (Theorem 10):*
    - P-CTC signals to every spacelike region unless C†C ∝ 𝟙;
-   - PPS keeps every record outside J⁺(L), for any field and state, but not the unrecorded field state;
+   - outside-probe PPS keeps probe records outside J⁺(L) unchanged (L → L′), but lets a spacelike probe signal back to L (L′ → L) whenever P-CTC would have altered it;
    - the state rule is undefined for field regions (type III);
    - the vacuum has no paradox world.
 
    *Remaining:*
+   - resolving the QFT causality trilemma above (whether a split factor or local dynamical pointer basis on L can avoid two-way signalling for a nontrivial loop);
    - a field on a spacetime that itself contains the loop, where no Hadamard state exists at a compactly generated Cauchy horizon (Kay–Radzikowski–Wald 1997), whatever the rule;
    - back-reaction inside the loop region. In the toy ([FIELD_LOOP.md](FIELD_LOOP.md)) PPS keeps P-CTC's −Li₂(c)/Δ² vacuum term, but that toy's coupling is not local (Theorem 10(1d)).

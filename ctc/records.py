@@ -118,11 +118,14 @@ def pointer_blocks(V, d_s, d_t, seed=7):
 def blocks_after(readouts):
     """Blocks of the source as the loop finds it, after readouts given in time order (each a list of
     projectors). The last readout fixes the blocks; an earlier readout refines them only if it
-    commutes with them. An incompatible earlier readout was disturbed by the later one: its record
-    stays protected (the rule never touches the outside), but it no longer describes the source."""
+    commutes with every subsequent readout (so no later incompatible readout disturbed it). An
+    incompatible earlier readout's record stays protected (the rule never touches the outside),
+    but it no longer describes the source."""
     blocks = [P for P in readouts[-1]]
-    for earlier in reversed(readouts[:-1]):
-        if all(np.allclose(P @ Q, Q @ P, atol=TOL) for P in blocks for Q in earlier):
+    for i in range(len(readouts) - 2, -1, -1):
+        earlier = readouts[i]
+        later = readouts[i + 1:]
+        if all(np.allclose(Q @ R, R @ Q, atol=TOL) for Q in earlier for future in later for R in future):
             blocks = [P @ Q for P in blocks for Q in earlier if np.linalg.norm(P @ Q) > 1e-9]
     return blocks
 

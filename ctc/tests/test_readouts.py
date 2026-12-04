@@ -120,6 +120,36 @@ class IncompatibleReadouts(unittest.TestCase):
         self.assertAlmostEqual(marginal(out, self.dims, [0])[0, 0].real, 1.0, delta=ATOL)
         self.assertAlmostEqual(marginal(out, self.dims, [1])[0, 0].real, 0.7, delta=ATOL)
 
+    def test_intermediate_incompatible_readout_blocks_earlier_refinement(self):
+        """A qutrit read in {|0>,|1>,|2>}, then disturbed on {0,1} by an X-like readout, then read
+        coarsely as {|0>, |1,2>}: the first readout does not commute with the middle one, so it must not
+        refine the final coarse block."""
+        P0 = np.diag([1, 0, 0]).astype(complex)
+        P1 = np.diag([0, 1, 0]).astype(complex)
+        P2 = np.diag([0, 0, 1]).astype(complex)
+        plus = np.array([1, 1, 0], complex) / np.sqrt(2)
+        minus = np.array([1, -1, 0], complex) / np.sqrt(2)
+        r1 = [P0, P1, P2]
+        r2 = [np.outer(plus, plus.conj()), np.outer(minus, minus.conj()), P2]
+        r3 = [P0, P1 + P2]
+        blocks = blocks_after([r1, r2, r3])
+        self.assertEqual(len(blocks), 2)
+        self.assertEqual(sorted(int(round(np.trace(P).real)) for P in blocks), [1, 2])
+
+    def test_earlier_readout_commuting_with_all_later_readouts_still_refines(self):
+        """On two qubits: Z1, then Z2, then X2. Z2 is disturbed by X2, but Z1 commutes with both Z2
+        and X2, so Z1 still refines X2 into four rank-1 blocks."""
+        Z0, Z1 = np.diag([1, 0]).astype(complex), np.diag([0, 1]).astype(complex)
+        Xp = np.array([[0.5, 0.5], [0.5, 0.5]], complex)
+        Xm = np.array([[0.5, -0.5], [-0.5, 0.5]], complex)
+        I2 = np.eye(2, dtype=complex)
+        r1 = [np.kron(Z0, I2), np.kron(Z1, I2)]
+        r2 = [np.kron(I2, Z0), np.kron(I2, Z1)]
+        r3 = [np.kron(I2, Xp), np.kron(I2, Xm)]
+        blocks = blocks_after([r1, r2, r3])
+        self.assertEqual(len(blocks), 4)
+        self.assertEqual([int(round(np.trace(P).real)) for P in blocks], [1, 1, 1, 1])
+
 
 class CoarseReadouts(unittest.TestCase):
     def coarse_readout(self, d_a, groups):
